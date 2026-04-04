@@ -2,11 +2,6 @@
 -- Uses explicit CASE statements instead of PIVOT (ANY) for static column definition
 -- Fusion can now introspect the fixed column structure
 
-{{ config(
-    materialized='view',
-    tags=['fusion_compatible', 'pivot_explicit', 'monthly_analysis']
-) }}
-
 with monthly_payment_data as (
     select 
         date_trunc('month', o.ordered_at) as order_month,

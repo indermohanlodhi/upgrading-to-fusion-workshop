@@ -1,6 +1,6 @@
 {{
   config(
-    materialised='table',
+    materialized='table',
     description='Critical analytics dashboard data that depends on Python-based customer segmentation'
   )
 }}

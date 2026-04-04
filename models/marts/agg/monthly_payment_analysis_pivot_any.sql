@@ -34,18 +34,22 @@ with monthly_payment_data as (
 
 -- BREAKING: Another PIVOT (ANY) that causes Fusion introspection failure
 -- This pattern is common when payment methods are added/removed dynamically
+-- FIXED: Refactored to use explicit CASE statements for deterministic columns
 monthly_revenue_by_payment_method as (
-    select *
+    select
+        order_month,
+        sum(case when payment_method = 'credit_card' then payment_method_revenue else 0 end) as credit_card_revenue,
+        sum(case when payment_method = 'debit_card' then payment_method_revenue else 0 end) as debit_card_revenue,
+        sum(case when payment_method = 'paypal' then payment_method_revenue else 0 end) as paypal_revenue,
+        sum(case when payment_method = 'credit_card' then transaction_count else 0 end) as credit_card_transactions,
+        sum(case when payment_method = 'debit_card' then transaction_count else 0 end) as debit_card_transactions,
+        sum(case when payment_method = 'paypal' then transaction_count else 0 end) as paypal_transactions
     from monthly_payment_data
-    PIVOT (
-        sum(payment_method_revenue)
-        FOR payment_method IN (ANY)  -- PROBLEMATIC: Dynamic columns break static analysis
-    ) as pivot_table
+    group by order_month
 )
 
 select 
-    -- These dynamically generated columns cause introspection errors:
-    -- e.g., CREDIT_CARD_REVENUE, DEBIT_CARD_REVENUE, PAYPAL_REVENUE, etc.
+    -- FIXED: Now using explicit deterministic columns instead of dynamic PIVOT
     *
 from monthly_revenue_by_payment_method
-order by 1
+order by order_month

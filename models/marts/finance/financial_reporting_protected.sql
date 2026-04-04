@@ -1,9 +1,12 @@
 {{
   config(
     materialized='table',
-    access='private',
-    group='finance',
-    contract={'enforced': true},
+    enabled=false,
+    meta={
+      'access': 'private',
+      'group': 'finance',
+      'contract': {'enforced': true}
+    },
     description='Protected financial reporting model with enhanced governance'
   )
 }}

@@ -1,13 +1,11 @@
 {{
   config(
-    materialised='table',
+    materialized='table',
     description='Model demonstrating common YAML validation errors for Fusion training',
     post_hook="update {{ this }} set processed_at = current_timestamp()",
-    tag=['yaml_validation_error', 'fusion_training'],
+    tags=['yaml_validation_error', 'fusion_training'],
     unique_key='customer_id',
-    indexes=[
-      {'columns': ['customer_id'], 'type': 'hash'}
-    ],
+
     persist_docs={'relation': true, 'columns': true}
   )
 }}
